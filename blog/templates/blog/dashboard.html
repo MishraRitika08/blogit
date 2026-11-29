@@ -25,6 +25,20 @@
     {% empty %}
         <p>No blogs available.</p>
     {% endfor %}
+    <p>Y0UR COMMENTS</p>
+    {% for comment in comments %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <p class="card-text">{{ comment.content }}</p>
+                <form method="POST" action = "{% url 'blog:delete_comment' comment.pk %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </div>
+        </div>        
+    {% empty %}
+        <p>No comments available.</p>
+    {% endfor %}
     
 </body>
 </html>

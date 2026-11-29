@@ -9,3 +9,4 @@ media/
 staticfiles/
 *.log
 .vscode/
+notes.txt

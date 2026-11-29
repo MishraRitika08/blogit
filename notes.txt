@@ -49,3 +49,23 @@ psycopg2-binary	Connects Django to PostgreSQL
 
 These are part of Render's recommended Django deployment setup. 
 Render Docs
+
+login():
+- Stores the user's ID in the session.
+- Stores authentication-related information in the session.
+- The session is maintained across requests.
+- The browser receives a session cookie (usually sessionid).
+How does Django know the user is logged in on the next request?
+Suppose the user visits another page.
+Django uses:
+- The browser's session cookie (sessionid).
+
+FLOW
+Browser sends request + sessionid cookie
+SessionMiddleware-> Retrieves the session data
+AuthenticationMiddleware-> Identifies the user from the session
+request.user-> Available as the authenticated user in your view
+
+authenticate() checks whether the provided credentials are valid 
+using Django's authentication backend.
+If valid, it returns the User object. Otherwise, it returns None.
