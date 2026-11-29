@@ -13,7 +13,7 @@ class PostModelTest(TestCase):
             password = "testpassword"
         )
 
-    def test_post_creation(self):
+    def test_post_creation(self): #C
         post = Post.objects.create(
             author = self.user,
             title = "this is the title", 
@@ -23,7 +23,7 @@ class PostModelTest(TestCase):
         self.assertEqual(post.content, "content of the post")
         self.assertEqual(post.author.username, "testuser")
 
-    def test_post_count(self):
+    def test_post_count(self): #R
         count_prev = Post.objects.count()
         Post.objects.create(
             author = self.user,
@@ -40,6 +40,7 @@ class PostModelTest(TestCase):
             content = 'c'
         )
         author_mypost = Post.objects.get(author = self.user).author
+        self.assertEqual(self.user.posts.count() , 1)      
         self.assertEqual(self.user, author_mypost)
 
     def test_post_ordering(self):
@@ -57,4 +58,6 @@ class PostModelTest(TestCase):
         self.assertEqual(posts[0], post2)
         self.assertEqual(posts[1], post1)
 
-        
+
+
+    
