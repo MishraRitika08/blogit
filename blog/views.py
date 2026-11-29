@@ -171,3 +171,16 @@ def delete_comment(request, pk): # delete comment
         return redirect('blog:dashboard')
 
     return redirect('blog:dashboard')
+
+#semantic search view
+def semantic_search_view(request):
+    if request.method == 'POST':
+        query = request.POST.get('query', '')
+        if query:
+            results = ai_service.semantic_search(query)
+        else:
+            results = []
+        return render(request, 'blog/semantic_search.html', {'query': query, 'results': results})
+    
+    return redirect('blog:home')
+

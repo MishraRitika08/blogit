@@ -13,6 +13,6 @@ urlpatterns = [
     path('blogs/<int:blog_id>/delete/', views.post_delete_view, name='blog_delete'), #DELETE
     path('blogs/<int:blog_id>/comment/', views.add_comment_view, name='add_comment'), #CREATE COMMENT
     path('blogs/<int:pk>delete_comment', views.delete_comment, name = 'delete_comment'),
-
+    path('semantic_search/', views.semantic_search_view, name='semantic_search'), #SEMANTIC SEARCH
     path('generate_blog/', views.ai_generate_blog_view, name='generate_blog'), #GENERATE BLOG WITH AI 
 ]
