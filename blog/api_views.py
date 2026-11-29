@@ -1,7 +1,7 @@
 from django.db.migrations import serializer
 from rest_framework import viewsets
-from .models import Post
-from .serializers import PostSerializer
+from .models import Post, Comment
+from .serializers import CommentSerialiser, PostSerializer
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
 from .permissions import IsAuthorOrReadOnly
 
@@ -13,6 +13,15 @@ class PostViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         serializer.save(author=self.request.user)
+
+class CommentViewSet(viewsets.ModelViewSet):
+    queryset = Comment.objects.all()
+    serializer_class = CommentSerialiser
+    permission_classes = [IsAuthenticatedOrReadOnly, IsAuthorOrReadOnly]
+
+    def perform_create(self, serializer):
+        serializer.save(author=self.request.user)
+    
 
 
 

@@ -1,3 +1,5 @@
+import re
+
 from django.http import HttpResponse
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
@@ -26,8 +28,11 @@ def home(request):
 @login_required
 def dashboard_view(request):
     blogs = Post.objects.filter(author=request.user)
+    comments = Comment.objects.filter(author=request.user)
+
     context = {
-        'blogs': blogs
+        'blogs': blogs,
+        'comments':comments
     }
     return render(request, 'blog/dashboard.html', context = context)
 
@@ -154,3 +159,15 @@ def ai_generate_blog_view(request):
             return redirect('blog:create_blog')
 
     return render(request, 'blog/add_blog.html')
+
+#comment
+def delete_comment(request, pk): # delete comment
+    comment = get_object_or_404(Comment, pk=pk)
+    if comment.author != request.user:
+        messages.error("you can't delete the user.")
+
+    if request.method == 'POST':
+        comment.delete()
+        return redirect('blog:dashboard')
+
+    return redirect('blog:dashboard')

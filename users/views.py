@@ -11,11 +11,11 @@ def register_view(request):
         form = RegisterationForm(request.POST)
         if form.is_valid():
             user = form.save()
-            login(request, user)  #auto login the user after registration
+            login(request, user)  # auto login the user after registration and saves the user to the database.
             messages.success(request, 'Registration successful and logged in!')
             return redirect('blog:home')
         else:
-            messages.error(request, 'Registration failed. ')
+            messages.error(request, 'Registration failed.')
     else:
         form = RegisterationForm()
 
