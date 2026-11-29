@@ -164,7 +164,8 @@ def ai_generate_blog_view(request):
 def delete_comment(request, pk): # delete comment
     comment = get_object_or_404(Comment, pk=pk)
     if comment.author != request.user:
-        messages.error("you can't delete the user.")
+        messages.error(request, "You are not the author of this comment.")
+        return redirect('blog:dashboard')
 
     if request.method == 'POST':
         comment.delete()

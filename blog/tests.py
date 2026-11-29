@@ -1,6 +1,6 @@
 from django.test import TestCase
 from django.contrib.auth.models import User
-from blog.models import Post
+from blog.models import Post, Comment
 from django.urls import reverse
 
 
@@ -99,5 +99,73 @@ class PostModelTest(TestCase):
         self.assertEqual(response.status_code, 302)
 
 
+    def test_home_page_loads(self):
+        response = self.client.get(reverse('blog:home'))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'blog/home.html')
+        self.assertContains(response, "Original Title")
 
     
+    def test_dashboard_loads(self):
+        self.client.login(username="testuser1", password="testpassword1")
+        response = self.client.get(reverse('blog:dashboard'))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'blog/dashboard.html')
+
+    def test_dashboard_requires_login(self):
+        response = self.client.get(reverse('blog:dashboard'))
+        self.assertEqual(response.status_code, 302)
+
+    def test_author_can_delete_post(self):
+        self.client.login(username="testuser1", password="testpassword1")
+        response = self.client.post(reverse('blog:blog_delete', args=[self.post.id]))
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(Post.objects.filter(id=self.post.id).exists())
+
+    def test_other_user_cannot_delete_post(self):
+        self.client.login(username="testuser2", password="testpassword2")
+        response = self.client.post(reverse('blog:blog_delete', args=[self.post.id]))
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(Post.objects.filter(id=self.post.id).exists())
+
+    def test_empty_title_not_created(self):
+        self.client.login(username="testuser1", password="testpassword1")
+        count = Post.objects.count()
+        response = self.client.post(
+            reverse('blog:create_blog'),
+            {"title": "", "content": "some content"}
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(Post.objects.count(), count)
+
+    def test_missing_post_returns_404(self):
+        response = self.client.get(reverse('blog:blog_detail', args=[9999]))
+        self.assertEqual(response.status_code, 404)
+
+    def test_add_comment(self):
+        self.client.login(username="testuser2", password="testpassword2")
+        response = self.client.post(
+            reverse('blog:add_comment', args=[self.post.id]),
+            {"content": "Nice post"}
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(
+            Comment.objects.filter(post=self.post, author=self.user2, content="Nice post").exists()
+        )
+
+    def test_delete_comment(self):
+        comment = Comment.objects.create(
+            author=self.user2, post=self.post, content="Nice post"
+        )
+        self.client.login(username="testuser2", password="testpassword2")
+        response = self.client.post(reverse('blog:delete_comment', args=[comment.pk]))
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(Comment.objects.filter(pk=comment.pk).exists())
+
+    def test_other_user_cannot_delete_comment(self):
+        comment = Comment.objects.create(
+            author=self.user2, post=self.post, content="Nice post"
+        )
+        self.client.login(username="testuser1", password="testpassword1")
+        self.client.post(reverse('blog:delete_comment', args=[comment.pk]))
+        self.assertTrue(Comment.objects.filter(pk=comment.pk).exists())
