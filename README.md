@@ -37,6 +37,21 @@ It provides a platform where users can create and manage blog posts, interact th
 | Deployment | Render, Gunicorn, WhiteNoise |
 | Version Control | Git, GitHub |
 
+### Home Page
+![Home Page](screenshots/home.png)
+
+### Dashboard Page
+![Dashboard Page](screenshots/dashboard.png)
+
+### Create Blog Page
+
+![Create_Blog Page](screenshots/create_blog.png)
+
+### API Docs Page
+
+![API Docs Page](screenshots/api_docs.png)
+
+
 ## Project Structure
 
 ```text
