@@ -16,13 +16,15 @@
 </div>
 {% comment %} Display the search for list of blogs {% endcomment %}
 <div class="container mb-4">
-    <form method="GET" class="d-flex gap-2">
+    <form method="post" action = "/blog/semantic_search/" class="d-flex gap-2">
+        {% csrf_token %}
+
         <input type="text" name="q" class="form-control" placeholder="Search blogs..."
             value="{{ request.GET.q|default:'' }}">
         <button class="btn btn-primary" type="submit">
             Search
         </button>
-        <input type="hidden" name="q" value="{{ request.GET.q }}">
+        <input type="hidden" name="query" value="{{ request.GET.q }}">
         <input type="hidden" name="tag" value="{{ request.GET.tag }}">
 
         <select name="sort" class="form-select w-auto" onchange="this.form.submit()">

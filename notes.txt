@@ -69,3 +69,6 @@ request.user-> Available as the authenticated user in your view
 authenticate() checks whether the provided credentials are valid 
 using Django's authentication backend.
 If valid, it returns the User object. Otherwise, it returns None.
+
+
+pgvector provides Django integration for PostgreSQL vector fields and similarity operations.
